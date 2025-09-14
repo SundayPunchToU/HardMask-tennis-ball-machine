@@ -1,0 +1,165 @@
+<!--device.wxml - 设备管理页面-->
+<navigation-bar title="设备管理" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    
+    <!-- 权限提示 -->
+    <view wx:if="{{!permissionGranted}}" class="permission-tip">
+      <view class="tip-icon">🔒</view>
+      <view class="tip-text">需要蓝牙权限才能搜索和连接设备</view>
+      <button class="tip-button" bindtap="checkBluetoothPermission">授权蓝牙权限</button>
+    </view>
+
+    <!-- 蓝牙未启用提示 -->
+    <view wx:elif="{{!bluetoothEnabled}}" class="bluetooth-tip">
+      <view class="tip-icon">📶</view>
+      <view class="tip-text">蓝牙未启用，请检查设备蓝牙功能</view>
+      <button class="tip-button" bindtap="initializeBluetooth">重新检测</button>
+    </view>
+
+    <!-- 连接状态 -->
+    <view wx:else class="connection-status">
+      <view wx:if="{{connectedDeviceId}}" class="status-connected">
+        <view class="status-icon">✅</view>
+        <view class="status-text">已连接设备</view>
+        <button class="control-button" bindtap="goToControl">进入控制</button>
+        <button class="disconnect-button" bindtap="disconnectDevice">断开连接</button>
+      </view>
+      <view wx:else class="status-disconnected">
+        <view class="status-icon">📱</view>
+        <view class="status-text">未连接设备</view>
+      </view>
+    </view>
+
+    <!-- 扫描控制 -->
+    <view wx:if="{{bluetoothEnabled && permissionGranted}}" class="scan-section">
+      <view class="section-header">
+        <text class="section-title">搜索设备</text>
+        <button wx:if="{{!isScanning}}" class="scan-button" bindtap="startScan">
+          <text class="button-text">开始搜索</text>
+        </button>
+        <button wx:else class="scan-button scanning" bindtap="stopScan">
+          <text class="button-text">停止搜索</text>
+          <view class="loading-icon"></view>
+        </button>
+      </view>
+
+      <!-- 发现的设备列表 -->
+      <view wx:if="{{discoveredDevices.length > 0}}" class="device-list">
+        <view class="list-header">
+          <text class="list-title">发现的设备 ({{discoveredDevices.length}})</text>
+        </view>
+        <view class="device-items">
+          <view 
+            wx:for="{{discoveredDevices}}" 
+            wx:key="deviceId" 
+            class="device-item {{connectedDeviceId === item.deviceId ? 'connected' : ''}}"
+            data-device-id="{{item.deviceId}}"
+            data-device-name="{{item.name || item.localName}}"
+            bindtap="connectDevice"
+          >
+            <view class="device-info">
+              <view class="device-name">{{item.name || item.localName || '未知设备'}}</view>
+              <view class="device-details">
+                <text class="device-id">{{item.deviceId}}</text>
+                <text class="device-rssi">信号: {{item.RSSI}}dBm</text>
+              </view>
+            </view>
+            <view class="device-actions">
+              <view wx:if="{{connectedDeviceId === item.deviceId}}" class="connected-badge">已连接</view>
+              <view wx:elif="{{isConnecting}}" class="connecting-badge">连接中...</view>
+              <view wx:else class="connect-badge">点击连接</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 无设备提示 -->
+      <view wx:elif="{{isScanning}}" class="no-devices">
+        <view class="scanning-animation">
+          <view class="scanning-circle"></view>
+          <view class="scanning-text">正在搜索设备...</view>
+        </view>
+      </view>
+      <view wx:elif="{{!isScanning && discoveredDevices.length === 0}}" class="no-devices">
+        <view class="empty-icon">🔍</view>
+        <view class="empty-text">未发现设备，请点击开始搜索</view>
+      </view>
+    </view>
+
+    <!-- 设备历史记录 -->
+    <view wx:if="{{deviceHistory.length > 0}}" class="history-section">
+      <view class="section-header" bindtap="toggleHistory">
+        <text class="section-title">历史设备 ({{deviceHistory.length}})</text>
+        <view class="toggle-icon {{showHistory ? 'expanded' : ''}}">▼</view>
+      </view>
+
+      <view wx:if="{{showHistory}}" class="device-list">
+        <view class="device-items">
+          <view 
+            wx:for="{{deviceHistory}}" 
+            wx:key="deviceId" 
+            class="device-item history-item {{connectedDeviceId === item.deviceId ? 'connected' : ''}}"
+            data-device-id="{{item.deviceId}}"
+            data-device-name="{{item.name}}"
+            bindtap="connectDevice"
+          >
+            <view class="device-info">
+              <view class="device-name">
+                <text>{{item.name}}</text>
+                <view wx:if="{{item.isFavorite}}" class="favorite-icon">⭐</view>
+              </view>
+              <view class="device-details">
+                <text class="device-id">{{item.deviceId}}</text>
+                <text class="last-connected">上次连接: {{item.lastConnected}}</text>
+                <text class="connection-count">连接次数: {{item.connectionCount}}</text>
+              </view>
+            </view>
+            <view class="device-actions">
+              <view wx:if="{{connectedDeviceId === item.deviceId}}" class="connected-badge">已连接</view>
+              <view wx:else class="history-actions">
+                <button 
+                  class="action-button favorite" 
+                  data-device-id="{{item.deviceId}}"
+                  bindtap="toggleFavorite"
+                  catchtap="true"
+                >
+                  {{item.isFavorite ? '取消收藏' : '收藏'}}
+                </button>
+                <button 
+                  class="action-button delete" 
+                  data-device-id="{{item.deviceId}}"
+                  bindtap="removeDevice"
+                  catchtap="true"
+                >
+                  删除
+                </button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <button class="action-btn refresh" bindtap="refresh">
+        <text class="btn-text">刷新</text>
+      </button>
+    </view>
+
+    <!-- 使用说明 -->
+    <view class="help-section">
+      <view class="help-title">使用说明</view>
+      <view class="help-content">
+        <text class="help-item">1. 确保网球发球机已开启并处于配对模式</text>
+        <text class="help-item">2. 点击"开始搜索"查找附近的设备</text>
+        <text class="help-item">3. 在设备列表中点击要连接的设备</text>
+        <text class="help-item">4. 连接成功后可进入控制页面操作发球机</text>
+        <text class="help-item">5. 历史设备可以快速重连，支持收藏常用设备</text>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>

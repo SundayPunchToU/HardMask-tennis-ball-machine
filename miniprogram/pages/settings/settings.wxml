@@ -1,0 +1,195 @@
+<!--settings.wxml - 设置页面-->
+<navigation-bar title="设置" back="{{true}}" color="black" background="#FFF"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    
+    <!-- 基础设置 -->
+    <view class="settings-section">
+      <view class="section-title">基础设置</view>
+      
+      <view class="setting-item">
+        <view class="setting-label">自动连接上次设备</view>
+        <switch 
+          class="setting-switch"
+          checked="{{userSettings.autoConnect}}"
+          bindchange="toggleAutoConnect"
+        />
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-label">启用声音提示</view>
+        <switch 
+          class="setting-switch"
+          checked="{{userSettings.soundEnabled}}"
+          bindchange="toggleSound"
+        />
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-label">启用震动反馈</view>
+        <switch 
+          class="setting-switch"
+          checked="{{userSettings.vibrationEnabled}}"
+          bindchange="toggleVibration"
+        />
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-label">主题模式</view>
+        <picker 
+          class="setting-picker"
+          mode="selector"
+          range="{{['浅色', '深色', '跟随系统']}}"
+          value="{{userSettings.theme === 'light' ? 0 : userSettings.theme === 'dark' ? 1 : 2}}"
+          bindchange="changeTheme"
+        >
+          <view class="picker-text">
+            {{userSettings.theme === 'light' ? '浅色' : userSettings.theme === 'dark' ? '深色' : '跟随系统'}}
+          </view>
+        </picker>
+      </view>
+      
+      <view class="setting-item">
+        <view class="setting-label">语言</view>
+        <picker 
+          class="setting-picker"
+          mode="selector"
+          range="{{['中文', 'English']}}"
+          value="{{userSettings.language === 'zh' ? 0 : 1}}"
+          bindchange="changeLanguage"
+        >
+          <view class="picker-text">
+            {{userSettings.language === 'zh' ? '中文' : 'English'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 默认参数设置 -->
+    <view class="settings-section">
+      <view class="section-title">默认参数</view>
+      
+      <view class="param-display">
+        <view class="param-item">
+          <text class="param-label">球速</text>
+          <text class="param-value">{{userSettings.defaultParams.speed}} 级</text>
+        </view>
+        <view class="param-item">
+          <text class="param-label">频率</text>
+          <text class="param-value">{{userSettings.defaultParams.frequency}} 秒/球</text>
+        </view>
+        <view class="param-item">
+          <text class="param-label">方向</text>
+          <text class="param-value">{{userSettings.defaultParams.direction}}°</text>
+        </view>
+        <view class="param-item">
+          <text class="param-label">仰角</text>
+          <text class="param-value">{{userSettings.defaultParams.elevation}}°</text>
+        </view>
+      </view>
+      
+      <button class="reset-params-btn" bindtap="resetDefaultParams">
+        重置为系统默认
+      </button>
+    </view>
+
+    <!-- 训练记录 -->
+    <view class="settings-section">
+      <view class="section-header" bindtap="toggleRecords">
+        <text class="section-title">训练记录 ({{sessionRecords.length}})</text>
+        <view class="toggle-icon {{showRecords ? 'expanded' : ''}}">▼</view>
+      </view>
+      
+      <view wx:if="{{showRecords}}" class="records-content">
+        <view wx:if="{{sessionRecords.length > 0}}" class="records-list">
+          <view 
+            wx:for="{{sessionRecords}}" 
+            wx:key="id"
+            class="record-item"
+          >
+            <view class="record-info">
+              <view class="record-time">{{item.formattedTime}}</view>
+              <view class="record-details">
+                <text class="record-detail">时长: {{item.formattedDuration}}</text>
+                <text class="record-detail">发球: {{item.ballCount}}球</text>
+                <text class="record-detail">设备: {{item.deviceName}}</text>
+              </view>
+            </view>
+            <button 
+              class="delete-record-btn"
+              data-record-id="{{item.id}}"
+              bindtap="deleteRecord"
+            >
+              删除
+            </button>
+          </view>
+        </view>
+        
+        <view wx:else class="no-records">
+          <view class="no-records-icon">📊</view>
+          <view class="no-records-text">暂无训练记录</view>
+        </view>
+        
+        <view wx:if="{{sessionRecords.length > 0}}" class="records-actions">
+          <button class="clear-records-btn" bindtap="clearAllRecords">
+            清空所有记录
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 存储管理 -->
+    <view class="settings-section">
+      <view class="section-header" bindtap="toggleStorage">
+        <text class="section-title">存储管理</text>
+        <view class="toggle-icon {{showStorage ? 'expanded' : ''}}">▼</view>
+      </view>
+      
+      <view wx:if="{{showStorage}}" class="storage-content">
+        <view wx:if="{{storageInfo}}" class="storage-info">
+          <view class="storage-item">
+            <text class="storage-label">已用空间</text>
+            <text class="storage-value">{{storageInfo.currentSize}}KB</text>
+          </view>
+          <view class="storage-item">
+            <text class="storage-label">总空间</text>
+            <text class="storage-value">{{storageInfo.limitSize}}KB</text>
+          </view>
+          <view class="storage-item">
+            <text class="storage-label">使用率</text>
+            <text class="storage-value">{{storageInfo.usage}}</text>
+          </view>
+          <view class="storage-item">
+            <text class="storage-label">存储项目</text>
+            <text class="storage-value">{{storageInfo.keys.length}}个</text>
+          </view>
+        </view>
+        
+        <view class="storage-actions">
+          <button class="storage-btn export" bindtap="exportData">
+            导出数据
+          </button>
+          <button class="storage-btn import" bindtap="importData">
+            导入数据
+          </button>
+          <button class="storage-btn clear" bindtap="clearAllData">
+            清空所有数据
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="settings-section">
+      <view class="section-title">关于</view>
+      
+      <button class="about-btn" bindtap="showAbout">
+        <view class="about-icon">ℹ️</view>
+        <view class="about-text">关于应用</view>
+        <view class="about-arrow">></view>
+      </button>
+    </view>
+
+  </view>
+</scroll-view>

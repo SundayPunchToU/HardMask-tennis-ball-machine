@@ -1,0 +1,305 @@
+/* settings.wxss - 设置页面样式 */
+
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 20rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 设置区域 */
+.settings-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  cursor: pointer;
+}
+
+.toggle-icon {
+  font-size: 24rpx;
+  color: #666;
+  transition: transform 0.3s ease;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* 设置项 */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.setting-switch {
+  transform: scale(0.8);
+}
+
+.setting-picker {
+  background: #f8f9fa;
+  border-radius: 8rpx;
+  padding: 12rpx 20rpx;
+  border: 1rpx solid #e9ecef;
+  min-width: 120rpx;
+}
+
+.picker-text {
+  font-size: 26rpx;
+  color: #333;
+  text-align: center;
+}
+
+/* 参数显示 */
+.param-display {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.param-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.param-item:last-child {
+  margin-bottom: 0;
+}
+
+.param-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.param-value {
+  font-size: 26rpx;
+  color: #007aff;
+  font-weight: 500;
+}
+
+.reset-params-btn {
+  background: #ff9500;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+}
+
+/* 训练记录 */
+.records-content {
+  margin-top: 20rpx;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.record-item {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.record-time {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+}
+
+.record-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.record-detail {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.delete-record-btn {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 12rpx 20rpx;
+  font-size: 22rpx;
+}
+
+.no-records {
+  text-align: center;
+  padding: 60rpx 20rpx;
+  color: #999;
+}
+
+.no-records-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.no-records-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.records-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.clear-records-btn {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 20rpx 40rpx;
+  font-size: 26rpx;
+}
+
+/* 存储管理 */
+.storage-content {
+  margin-top: 20rpx;
+}
+
+.storage-info {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.storage-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.storage-item:last-child {
+  margin-bottom: 0;
+}
+
+.storage-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.storage-value {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.storage-actions {
+  display: flex;
+  gap: 16rpx;
+  flex-wrap: wrap;
+}
+
+.storage-btn {
+  flex: 1;
+  border: none;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  min-width: 0;
+}
+
+.storage-btn.export {
+  background: #34c759;
+  color: white;
+}
+
+.storage-btn.import {
+  background: #007aff;
+  color: white;
+}
+
+.storage-btn.clear {
+  background: #ff3b30;
+  color: white;
+}
+
+/* 关于按钮 */
+.about-btn {
+  background: #f8f9fa;
+  border: 1rpx solid #e9ecef;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #333;
+}
+
+.about-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.about-text {
+  flex: 1;
+  font-size: 28rpx;
+  text-align: left;
+}
+
+.about-arrow {
+  font-size: 24rpx;
+  color: #666;
+}

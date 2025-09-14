@@ -1,0 +1,75 @@
+<!--index.wxml-->
+<navigation-bar title="专业网球发球机" back="{{false}}" color="white" background="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+    <!-- 应用标题和状态 -->
+    <view class="app-header">
+      <view class="app-title">
+        <view class="title-icon">🎾</view>
+        <view class="title-text">网球发球机控制系统</view>
+      </view>
+      <view class="app-subtitle">专业训练，精准控制</view>
+    </view>
+
+    <!-- 主要功能模块 -->
+    <view class="function-modules">
+
+      <!-- 设备管理 -->
+      <view class="module-card" bindtap="goToDevice">
+        <view class="card-icon device-icon">
+          <text class="icon-text">📱</text>
+        </view>
+        <view class="card-content">
+          <view class="card-title">设备管理</view>
+          <view class="card-desc">搜索、连接和管理发球机设备</view>
+        </view>
+        <view class="card-arrow">›</view>
+      </view>
+
+      <!-- 发球控制 -->
+      <view class="module-card" bindtap="goToControl">
+        <view class="card-icon control-icon">
+          <text class="icon-text">🎾</text>
+        </view>
+        <view class="card-content">
+          <view class="card-title">发球控制</view>
+          <view class="card-desc">调节球速、角度、频率等参数</view>
+        </view>
+        <view class="card-arrow">›</view>
+      </view>
+
+      <!-- 设备设置 -->
+      <view class="module-card" bindtap="goToSettings">
+        <view class="card-icon settings-icon">
+          <text class="icon-text">⚙️</text>
+        </view>
+        <view class="card-content">
+          <view class="card-title">设备设置</view>
+          <view class="card-desc">个性化配置和参数管理</view>
+        </view>
+        <view class="card-arrow">›</view>
+      </view>
+
+      <!-- 我的 -->
+      <view class="module-card" bindtap="goToProfile">
+        <view class="card-icon profile-icon">
+          <text class="icon-text">👤</text>
+        </view>
+        <view class="card-content">
+          <view class="card-title">我的</view>
+          <view class="card-desc">训练记录、数据统计和帮助</view>
+        </view>
+        <view class="card-arrow">›</view>
+      </view>
+
+    </view>
+
+    <!-- 底部信息 -->
+    <view class="footer-info">
+      <text class="version-text">版本 1.0.0</text>
+    </view>
+
+  </view>
+</scroll-view>

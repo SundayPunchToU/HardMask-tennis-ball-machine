@@ -1,0 +1,33 @@
+<!--loading.wxml - 加载组件-->
+<view wx:if="{{show}}" class="loading-container">
+  
+  <!-- 遮罩层 -->
+  <view 
+    wx:if="{{overlay}}" 
+    class="loading-overlay"
+    bindtap="onMaskTap"
+  ></view>
+  
+  <!-- 加载内容 -->
+  <view class="loading-content size-{{size}}">
+    
+    <!-- 旋转加载器 -->
+    <view wx:if="{{type === 'spinner'}}" class="loading-spinner" style="border-top-color: {{color}};">
+    </view>
+    
+    <!-- 点状加载器 -->
+    <view wx:elif="{{type === 'dots'}}" class="loading-dots">
+      <view class="dot" style="background-color: {{color}};"></view>
+      <view class="dot" style="background-color: {{color}};"></view>
+      <view class="dot" style="background-color: {{color}};"></view>
+    </view>
+    
+    <!-- 脉冲加载器 -->
+    <view wx:elif="{{type === 'pulse'}}" class="loading-pulse" style="background-color: {{color}};"></view>
+    
+    <!-- 加载文本 -->
+    <view wx:if="{{text}}" class="loading-text" style="color: {{color}};">{{text}}</view>
+    
+  </view>
+  
+</view>

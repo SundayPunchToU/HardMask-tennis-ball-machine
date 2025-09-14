@@ -1,0 +1,774 @@
+/* control.wxss - 网球发球机控制页面样式 - 重新设计版 */
+
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 0 32rpx 120rpx;
+  min-height: 100%;
+}
+
+/* ==================== 顶部区域 ==================== */
+
+/* 连接状态头部 */
+.header-section {
+  padding: 32rpx 0;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: 24rpx;
+  padding: 24rpx 32rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.connection-status.connected {
+  border-color: #10b981;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+}
+
+.connection-status.disconnected {
+  border-color: #ef4444;
+  background: linear-gradient(135deg, #fef2f2 0%, #fef7f7 100%);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.status-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulse 2s infinite;
+}
+
+.connected .status-dot {
+  background: #10b981;
+}
+
+.status-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.connect-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 16rpx;
+  padding: 16rpx 24rpx;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.connect-text {
+  color: white;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* ==================== 主控制区域 ==================== */
+
+.main-control-section {
+  margin: 32rpx 0;
+}
+
+.control-header {
+  margin-bottom: 32rpx;
+}
+
+.control-status {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.status-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  transition: all 0.3s ease;
+}
+
+.status-icon.running {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  box-shadow: 0 8rpx 24rpx rgba(16, 185, 129, 0.3);
+}
+
+.status-icon.stopped {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  box-shadow: 0 8rpx 24rpx rgba(107, 114, 128, 0.3);
+}
+
+.icon-text {
+  font-size: 40rpx;
+  color: white;
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.status-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* 主控制按钮 */
+.primary-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.primary-button {
+  height: 120rpx;
+  border: none;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 32rpx;
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.stop-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  transform: none !important;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.button-icon {
+  font-size: 40rpx;
+}
+
+.button-text {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.emergency-button {
+  height: 80rpx;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 24rpx rgba(245, 158, 11, 0.3);
+}
+
+.emergency-text {
+  font-size: 28rpx;
+}
+
+/* ==================== 场地可视化 ==================== */
+
+.court-section {
+  margin: 32rpx 0;
+}
+
+.section-header {
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.section-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8rpx;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.court-container {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+}
+
+.court-field {
+  width: 100%;
+  height: 280rpx;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 20rpx;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 32rpx;
+}
+
+/* 简化的场地线条 */
+.court-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.baseline, .center-line, .service-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.baseline {
+  width: 100%;
+  height: 3rpx;
+}
+
+.baseline.top {
+  top: 20rpx;
+}
+
+.baseline.bottom {
+  bottom: 20rpx;
+}
+
+.center-line {
+  width: 2rpx;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.service-line {
+  width: 60%;
+  height: 2rpx;
+  left: 20%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* 发球机位置 - 更清晰的指示 */
+.ball-machine {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.machine-body {
+  position: relative;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.machine-icon {
+  font-size: 36rpx;
+  filter: drop-shadow(0 2rpx 8rpx rgba(0, 0, 0, 0.3));
+}
+
+.machine-direction {
+  position: absolute;
+  width: 60rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, #fbbf24, transparent);
+  border-radius: 2rpx;
+  transform-origin: left center;
+  left: 24rpx;
+  top: 50%;
+  margin-top: -2rpx;
+}
+
+/* 球轨迹 - 动态显示 */
+.ball-trajectory {
+  position: absolute;
+  transform-origin: left center;
+  z-index: 5;
+}
+
+.trajectory-path {
+  width: 120rpx;
+  height: 3rpx;
+  background: linear-gradient(90deg, #f59e0b, transparent);
+  border-radius: 2rpx;
+  animation: trajectory-flow 1.5s ease-in-out infinite;
+}
+
+.trajectory-ball {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  background: #fbbf24;
+  border-radius: 50%;
+  top: -6rpx;
+  animation: ball-move 1.5s ease-in-out infinite;
+}
+
+@keyframes trajectory-flow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes ball-move {
+  0% { left: 0; opacity: 1; }
+  100% { left: 120rpx; opacity: 0; }
+}
+
+/* 参数显示网格 */
+.court-params {
+  margin-top: 24rpx;
+}
+
+.param-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16rpx;
+}
+
+.param-item {
+  text-align: center;
+  background: #f8fafc;
+  border-radius: 16rpx;
+  padding: 20rpx 12rpx;
+}
+
+.param-value {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4rpx;
+}
+
+.param-label {
+  display: block;
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* ==================== 控制面板 ==================== */
+
+.controls-section {
+  margin: 32rpx 0;
+}
+
+.control-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.control-card:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 40rpx rgba(0, 0, 0, 0.12);
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.control-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.speed-icon {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.angle-icon {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+}
+
+.frequency-icon {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+}
+
+.control-info {
+  flex: 1;
+}
+
+.control-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 4rpx;
+}
+
+.control-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.control-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.value-number {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #1f2937;
+}
+
+.value-unit {
+  font-size: 24rpx;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* 控制体 */
+.control-body {
+  margin-top: 24rpx;
+}
+
+/* 现代化滑块 */
+.modern-slider {
+  width: 100%;
+  margin: 24rpx 0;
+}
+
+.slider-range {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+  padding: 0 8rpx;
+}
+
+.range-min, .range-max, .range-center {
+  font-size: 24rpx;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.range-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 角度控制组 */
+.angle-control-group {
+  margin-bottom: 32rpx;
+}
+
+.angle-control-group:last-child {
+  margin-bottom: 0;
+}
+
+.angle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.angle-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.angle-value-badge {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+  background: #f3f4f6;
+  border-radius: 12rpx;
+  padding: 8rpx 16rpx;
+}
+
+.angle-number {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.angle-unit {
+  font-size: 20rpx;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* 快速设置按钮 */
+.quick-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.quick-btn {
+  height: 80rpx;
+  border: 2rpx solid #e5e7eb;
+  background: white;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.quick-btn.active {
+  border-color: #43e97b;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  box-shadow: 0 4rpx 16rpx rgba(67, 233, 123, 0.2);
+}
+
+.quick-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-text {
+  font-size: 24rpx;
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 2rpx;
+}
+
+.btn-value {
+  font-size: 20rpx;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.quick-btn.active .btn-text {
+  color: #059669;
+}
+
+.quick-btn.active .btn-value {
+  color: #10b981;
+}
+
+/* ==================== 底部操作区域 ==================== */
+
+.bottom-actions {
+  margin-top: 48rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 连接提示 - 重新设计 */
+.connection-prompt {
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid #fef3c7;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+}
+
+.prompt-content {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.prompt-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.prompt-info {
+  flex: 1;
+}
+
+.prompt-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 4rpx;
+}
+
+.prompt-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #b45309;
+  font-weight: 500;
+}
+
+.connect-action-btn {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.connect-btn-text {
+  font-size: 32rpx;
+}
+
+/* 辅助功能按钮 */
+.auxiliary-controls {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.aux-btn {
+  flex: 1;
+  max-width: 200rpx;
+  height: 80rpx;
+  background: white;
+  border: 2rpx solid #e5e7eb;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.aux-btn:active {
+  transform: translateY(1rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.aux-icon {
+  font-size: 28rpx;
+  margin-bottom: 4rpx;
+}
+
+.aux-text {
+  font-size: 24rpx;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* ==================== 动画效果 ==================== */
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.control-card {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ==================== 响应式设计 ==================== */
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0 24rpx 100rpx;
+  }
+
+  .control-card {
+    padding: 24rpx;
+  }
+
+  .param-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12rpx;
+  }
+
+  .quick-settings {
+    grid-template-columns: 1fr 1fr;
+    gap: 12rpx;
+  }
+}

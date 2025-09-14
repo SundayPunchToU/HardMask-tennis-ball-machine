@@ -1,0 +1,29 @@
+<!--status-indicator.wxml - 状态指示器组件-->
+<view 
+  class="status-indicator size-{{size}} {{animated && status === 'connecting' ? 'connecting-animation' : ''}}"
+  style="background-color: {{statusConfig[status].bgColor}}; border-color: {{statusConfig[status].color}};"
+  bindtap="onTap"
+>
+  
+  <!-- 状态图标 -->
+  <view wx:if="{{showIcon}}" class="status-icon">
+    {{statusConfig[status].icon}}
+  </view>
+  
+  <!-- 状态文本 -->
+  <view 
+    wx:if="{{showText}}" 
+    class="status-text"
+    style="color: {{statusConfig[status].color}};"
+  >
+    {{text || statusConfig[status].text}}
+  </view>
+  
+  <!-- 连接中的动画点 -->
+  <view wx:if="{{status === 'connecting' && animated}}" class="connecting-dots">
+    <view class="dot"></view>
+    <view class="dot"></view>
+    <view class="dot"></view>
+  </view>
+  
+</view>

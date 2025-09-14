@@ -1,0 +1,34 @@
+<!--test.wxml - 测试页面-->
+<view class="container">
+  <view class="test-section">
+    <text class="test-title">{{testMessage}}</text>
+  </view>
+
+  <view class="test-section">
+    <text class="section-title">状态指示器测试</text>
+    <status-indicator 
+      status="{{testStatus}}" 
+      bindtap="changeStatus"
+    />
+  </view>
+
+  <view class="test-section">
+    <text class="section-title">加载组件测试</text>
+    <button bindtap="toggleLoading">切换加载状态</button>
+    <loading 
+      show="{{showLoading}}" 
+      text="测试加载中..." 
+      type="spinner"
+    />
+  </view>
+
+  <view class="test-section">
+    <text class="section-title">测试说明</text>
+    <text class="test-desc">
+      1. 修复了可选链操作符（?.）语法问题
+      2. 修复了WXML中直接调用方法的问题
+      3. 修复了computed属性不支持的问题
+      4. 启用了ES6编译支持
+    </text>
+  </view>
+</view>

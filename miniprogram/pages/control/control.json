@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "loading": "/components/loading/loading",
+    "status-indicator": "/components/status-indicator/status-indicator"
+  },
+  "navigationBarTitleText": "发球机控制",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": false
+}

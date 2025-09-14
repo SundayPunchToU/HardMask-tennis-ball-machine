@@ -1,0 +1,395 @@
+/* device.wxss - 设备管理页面样式 */
+
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f5f5f5;
+}
+
+.scrollarea {
+  flex: 1;
+  overflow-y: hidden;
+}
+
+.container {
+  padding: 20rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 权限提示 */
+.permission-tip, .bluetooth-tip {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.tip-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.tip-text {
+  color: #666;
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+  line-height: 1.5;
+}
+
+.tip-button {
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+}
+
+/* 连接状态 */
+.connection-status {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.status-connected, .status-disconnected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.status-text {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.control-button {
+  background: #34c759;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+}
+
+.disconnect-button {
+  background: #ff3b30;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+}
+
+/* 扫描区域 */
+.scan-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.scan-button {
+  background: #007aff;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  padding: 16rpx 32rpx;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+}
+
+.scan-button.scanning {
+  background: #ff9500;
+}
+
+.button-text {
+  margin-right: 10rpx;
+}
+
+.loading-icon {
+  width: 24rpx;
+  height: 24rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  border-top: 2rpx solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 设备列表 */
+.device-list {
+  margin-top: 20rpx;
+}
+
+.list-header {
+  margin-bottom: 20rpx;
+}
+
+.list-title {
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.device-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.device-item {
+  background: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  border: 2rpx solid transparent;
+}
+
+.device-item:active {
+  background: #e9ecef;
+  transform: scale(0.98);
+}
+
+.device-item.connected {
+  background: #e8f5e8;
+  border-color: #34c759;
+}
+
+.device-info {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.device-name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.favorite-icon {
+  margin-left: 10rpx;
+  font-size: 24rpx;
+}
+
+.device-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.device-id, .device-rssi, .last-connected, .connection-count {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+}
+
+.connected-badge {
+  background: #34c759;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.connecting-badge {
+  background: #ff9500;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.connect-badge {
+  background: #007aff;
+  color: white;
+  padding: 8rpx 16rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.history-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-button {
+  background: none;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+  color: #666;
+}
+
+.action-button.favorite {
+  border-color: #ff9500;
+  color: #ff9500;
+}
+
+.action-button.delete {
+  border-color: #ff3b30;
+  color: #ff3b30;
+}
+
+/* 无设备提示 */
+.no-devices {
+  text-align: center;
+  padding: 60rpx 20rpx;
+  color: #999;
+}
+
+.scanning-animation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scanning-circle {
+  width: 80rpx;
+  height: 80rpx;
+  border: 4rpx solid #e9ecef;
+  border-top: 4rpx solid #007aff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+.scanning-text {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 历史记录区域 */
+.history-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.toggle-icon {
+  font-size: 24rpx;
+  color: #666;
+  transition: transform 0.3s ease;
+}
+
+.toggle-icon.expanded {
+  transform: rotate(180deg);
+}
+
+.history-item {
+  background: #fafbfc;
+}
+
+/* 操作按钮区域 */
+.action-section {
+  margin: 20rpx 0;
+  display: flex;
+  justify-content: center;
+}
+
+.action-btn {
+  background: #fff;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  padding: 20rpx 40rpx;
+  font-size: 28rpx;
+  color: #333;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.refresh {
+  border-color: #007aff;
+  color: #007aff;
+}
+
+/* 帮助区域 */
+.help-section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.help-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.help-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.help-item {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.help-item::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #007aff;
+  font-weight: bold;
+}

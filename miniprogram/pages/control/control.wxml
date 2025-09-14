@@ -1,0 +1,308 @@
+<!--control.wxml - 网球发球机控制页面 - 重新设计版-->
+<navigation-bar title="网球发球机" back="{{true}}" color="white" background="linear-gradient(135deg, #667eea 0%, #764ba2 100%)"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+
+    <!-- 顶部连接状态 - 简化设计 -->
+    <view class="header-section">
+      <view class="connection-status {{isConnected ? 'connected' : 'disconnected'}}">
+        <view class="status-indicator">
+          <view class="status-dot"></view>
+          <text class="status-text">{{isConnected ? 'ESP32已连接' : '设备未连接'}}</text>
+        </view>
+        <view wx:if="{{!isConnected}}" class="connect-button" bindtap="goToDevice">
+          <text class="connect-text">连接设备</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 主控制区域 - 突出显示 -->
+    <view class="main-control-section">
+      <view class="control-header">
+        <view class="control-status">
+          <view class="status-icon {{isRunning ? 'running' : 'stopped'}}">
+            <text class="icon-text">{{isRunning ? '⚡' : '⏸️'}}</text>
+          </view>
+          <view class="status-info">
+            <text class="status-title">{{isRunning ? '正在发球' : '待机状态'}}</text>
+            <text class="status-subtitle">已发球 {{ballCount}} 个 · {{sessionDurationText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 主控制按钮 - 更大更明显 -->
+      <view class="primary-controls">
+        <button
+          class="primary-button {{isRunning ? 'stop-button' : 'start-button'}}"
+          bindtap="toggleMachine"
+          disabled="{{!isConnected}}"
+        >
+          <view class="button-content">
+            <text class="button-icon">{{isRunning ? '⏹️' : '▶️'}}</text>
+            <text class="button-text">{{isRunning ? '停止发球' : '开始发球'}}</text>
+          </view>
+        </button>
+
+        <button
+          wx:if="{{isRunning}}"
+          class="emergency-button"
+          bindtap="emergencyStop"
+        >
+          <text class="emergency-text">紧急停止</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 场地可视化 - 优化布局 -->
+    <view class="court-section">
+      <view class="section-header">
+        <text class="section-title">场地预览</text>
+        <text class="section-subtitle">实时显示发球参数</text>
+      </view>
+
+      <view class="court-container">
+        <view class="court-field">
+          <!-- 简化的场地线条 -->
+          <view class="court-lines">
+            <view class="baseline top"></view>
+            <view class="baseline bottom"></view>
+            <view class="center-line"></view>
+            <view class="service-line"></view>
+          </view>
+
+          <!-- 发球机位置 - 更清晰的指示 -->
+          <view class="ball-machine" style="left: {{50 + currentParams.direction * 0.6}}%; top: 75%;">
+            <view class="machine-body">
+              <view class="machine-icon">🎾</view>
+              <view class="machine-direction" style="transform: rotate({{currentParams.direction}}deg);"></view>
+            </view>
+          </view>
+
+          <!-- 球轨迹 - 动态显示 -->
+          <view wx:if="{{isRunning}}" class="ball-trajectory" style="left: {{50 + currentParams.direction * 0.6}}%; transform: translateX(-50%) rotate({{currentParams.elevation - 5}}deg);">
+            <view class="trajectory-path"></view>
+            <view class="trajectory-ball"></view>
+          </view>
+        </view>
+
+        <!-- 参数显示 - 网格布局 -->
+        <view class="court-params">
+          <view class="param-grid">
+            <view class="param-item">
+              <text class="param-value">{{currentParams.speed * 10}}</text>
+              <text class="param-label">km/h</text>
+            </view>
+            <view class="param-item">
+              <text class="param-value">{{currentParams.direction}}</text>
+              <text class="param-label">水平角度</text>
+            </view>
+            <view class="param-item">
+              <text class="param-value">{{currentParams.elevation}}</text>
+              <text class="param-label">仰角</text>
+            </view>
+            <view class="param-item">
+              <text class="param-value">{{currentParams.frequency}}</text>
+              <text class="param-label">间隔(秒)</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 控制面板 - 现代化卡片设计 -->
+    <view class="controls-section">
+      <view class="section-header">
+        <text class="section-title">发球参数</text>
+        <text class="section-subtitle">精确调节球速、角度和频率</text>
+      </view>
+
+      <!-- 球速控制卡片 -->
+      <view class="control-card speed-card">
+        <view class="card-header">
+          <view class="control-icon speed-icon">⚡</view>
+          <view class="control-info">
+            <text class="control-title">球速控制</text>
+            <text class="control-subtitle">调节发球速度</text>
+          </view>
+          <view class="control-value">
+            <text class="value-number">{{currentParams.speed * 10}}</text>
+            <text class="value-unit">km/h</text>
+          </view>
+        </view>
+        <view class="control-body">
+          <slider
+            class="modern-slider speed-slider"
+            min="1"
+            max="10"
+            value="{{currentParams.speed}}"
+            bindchange="adjustSpeed"
+            activeColor="#667eea"
+            backgroundColor="#f0f4ff"
+            block-size="36"
+            block-color="#667eea"
+          />
+          <view class="slider-range">
+            <text class="range-min">10</text>
+            <text class="range-max">100</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 角度控制卡片 -->
+      <view class="control-card angle-card">
+        <view class="card-header">
+          <view class="control-icon angle-icon">🎯</view>
+          <view class="control-info">
+            <text class="control-title">发球角度</text>
+            <text class="control-subtitle">调节水平和垂直角度</text>
+          </view>
+        </view>
+
+        <view class="control-body">
+          <!-- 水平角度 -->
+          <view class="angle-control-group">
+            <view class="angle-header">
+              <text class="angle-title">水平角度</text>
+              <view class="angle-value-badge">
+                <text class="angle-number">{{currentParams.direction}}</text>
+                <text class="angle-unit">°</text>
+              </view>
+            </view>
+            <slider
+              class="modern-slider horizontal-slider"
+              min="-45"
+              max="45"
+              value="{{currentParams.direction}}"
+              bindchange="adjustDirection"
+              activeColor="#f093fb"
+              backgroundColor="#fdf2ff"
+              block-size="36"
+              block-color="#f093fb"
+            />
+            <view class="slider-range">
+              <text class="range-min">左45°</text>
+              <text class="range-center">中心</text>
+              <text class="range-max">右45°</text>
+            </view>
+          </view>
+
+          <!-- 垂直角度 -->
+          <view class="angle-control-group">
+            <view class="angle-header">
+              <text class="angle-title">垂直仰角</text>
+              <view class="angle-value-badge">
+                <text class="angle-number">{{currentParams.elevation}}</text>
+                <text class="angle-unit">°</text>
+              </view>
+            </view>
+            <slider
+              class="modern-slider vertical-slider"
+              min="0"
+              max="45"
+              value="{{currentParams.elevation}}"
+              bindchange="adjustElevation"
+              activeColor="#4facfe"
+              backgroundColor="#f0faff"
+              block-size="36"
+              block-color="#4facfe"
+            />
+            <view class="slider-range">
+              <text class="range-min">0°</text>
+              <text class="range-max">45°</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 频率控制卡片 -->
+      <view class="control-card frequency-card">
+        <view class="card-header">
+          <view class="control-icon frequency-icon">🔄</view>
+          <view class="control-info">
+            <text class="control-title">发球频率</text>
+            <text class="control-subtitle">调节发球间隔时间</text>
+          </view>
+          <view class="control-value">
+            <text class="value-number">{{currentParams.frequency}}</text>
+            <text class="value-unit">秒</text>
+          </view>
+        </view>
+        <view class="control-body">
+          <slider
+            class="modern-slider frequency-slider"
+            min="1"
+            max="10"
+            value="{{currentParams.frequency}}"
+            bindchange="adjustFrequency"
+            activeColor="#43e97b"
+            backgroundColor="#f0fff4"
+            block-size="36"
+            block-color="#43e97b"
+          />
+          <view class="slider-range">
+            <text class="range-min">1秒</text>
+            <text class="range-max">10秒</text>
+          </view>
+
+          <!-- 快速设置按钮 -->
+          <view class="quick-settings">
+            <button class="quick-btn {{currentParams.frequency == 1 ? 'active' : ''}}" bindtap="setFrequency" data-value="1">
+              <text class="btn-text">快速</text>
+              <text class="btn-value">1s</text>
+            </button>
+            <button class="quick-btn {{currentParams.frequency == 2 ? 'active' : ''}}" bindtap="setFrequency" data-value="2">
+              <text class="btn-text">中速</text>
+              <text class="btn-value">2s</text>
+            </button>
+            <button class="quick-btn {{currentParams.frequency == 3 ? 'active' : ''}}" bindtap="setFrequency" data-value="3">
+              <text class="btn-text">常规</text>
+              <text class="btn-value">3s</text>
+            </button>
+            <button class="quick-btn {{currentParams.frequency == 5 ? 'active' : ''}}" bindtap="setFrequency" data-value="5">
+              <text class="btn-text">慢速</text>
+              <text class="btn-value">5s</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部操作区域 -->
+    <view class="bottom-actions">
+      <!-- 连接提示 -->
+      <view wx:if="{{!isConnected}}" class="connection-prompt">
+        <view class="prompt-content">
+          <view class="prompt-icon">📱</view>
+          <view class="prompt-info">
+            <text class="prompt-title">设备未连接</text>
+            <text class="prompt-subtitle">请先连接ESP32发球机设备</text>
+          </view>
+        </view>
+        <button class="connect-action-btn" bindtap="goToDevice">
+          <text class="connect-btn-text">连接设备</text>
+        </button>
+      </view>
+
+      <!-- 辅助功能按钮 -->
+      <view wx:if="{{isConnected}}" class="auxiliary-controls">
+        <button class="aux-btn settings-btn" bindtap="goToSettings">
+          <view class="aux-icon">⚙️</view>
+          <text class="aux-text">设置</text>
+        </button>
+        <button class="aux-btn reset-btn" bindtap="resetParams">
+          <view class="aux-icon">🔄</view>
+          <text class="aux-text">重置</text>
+        </button>
+      </view>
+    </view>
+
+  </view>
+</scroll-view>
+
+<!-- 加载组件 -->
+<loading
+  show="{{loading}}"
+  text="{{loadingText}}"
+  type="spinner"
+/>
